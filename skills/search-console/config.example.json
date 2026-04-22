@@ -1,0 +1,10 @@
+{
+  "default_site": "mysite",
+  "sites": {
+    "mysite": {
+      "url": "https://example.com",
+      "quota_project": "your-gcp-project-id",
+      "wp_ssh": "user@host"
+    }
+  }
+}

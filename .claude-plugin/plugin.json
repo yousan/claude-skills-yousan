@@ -1,0 +1,10 @@
+{
+  "name": "yousan-skills",
+  "version": "0.1.0",
+  "description": "Claude Code skills by yousan — Search Console analytics and more.",
+  "author": {
+    "name": "yousan",
+    "url": "https://github.com/yousan"
+  },
+  "license": "MIT"
+}
