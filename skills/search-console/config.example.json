@@ -4,7 +4,9 @@
     "mysite": {
       "url": "https://example.com",
       "quota_project": "your-gcp-project-id",
-      "wp_ssh": "user@host"
+      "wp_ssh": "user@host",
+      "wp_path": "/var/www/example.com/public_html",
+      "wp_bin_path": "/home/user/bin"
     }
   }
 }

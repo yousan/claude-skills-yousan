@@ -42,7 +42,16 @@ done
 # Dedupe IDs and fetch titles in one SSH session
 if [[ ${#IDS[@]} -gt 0 ]]; then
   UNIQ_IDS=$(printf "%s\n" "${IDS[@]}" | sort -u | tr '\n' ' ')
-  REMOTE_CMD='cd /home/l4tp/welovefactorio.com/public_html 2>/dev/null || cd "$(pwd)"; for id in '"$UNIQ_IDS"'; do t=$(wp post get $id --field=title 2>/dev/null); echo "$id|$t"; done'
+  WP_PATH_REMOTE="${WP_PATH:-}"
+  if [[ -z "$WP_PATH_REMOTE" ]]; then
+    sc_err "wp_path not configured. Set SC_WP_PATH or add wp_path to config.json"
+    exit 1
+  fi
+  PATH_PREFIX=""
+  if [[ -n "${WP_BIN_PATH:-}" ]]; then
+    PATH_PREFIX='export PATH='"$WP_BIN_PATH"':$PATH; '
+  fi
+  REMOTE_CMD='cd '"$WP_PATH_REMOTE"' 2>/dev/null || cd "$(pwd)"; '"$PATH_PREFIX"'for id in '"$UNIQ_IDS"'; do t=$(wp post get $id --field=title 2>/dev/null); echo "$id|$t"; done'
   while IFS='|' read -r id title; do
     TITLE_OF_ID["$id"]="$title"
   done < <(ssh "$WP_SSH" "$REMOTE_CMD")

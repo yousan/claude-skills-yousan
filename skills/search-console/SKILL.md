@@ -31,23 +31,32 @@ Google Search Console Search Analytics を手早く引くためのラッパー�
 {
   "default_site": "welovefactorio",
   "sites": {
-    "welovefactorio": {
-      "url": "https://welovefactorio.com",
-      "quota_project": "credible-list-127909",
-      "wp_ssh": "l4tp.xsrv.jp"
+    "mysite": {
+      "url": "https://example.com",
+      "quota_project": "your-gcp-project-id",
+      "wp_ssh": "user@host",
+      "wp_path": "/var/www/example.com/public_html",
+      "wp_bin_path": "/home/user/bin"
     }
   }
 }
 ```
 
-`wp_ssh` はページタイトル結合用(省略可)。
+サイトごとのフィールド:
+- `url` — Search Console 登録のサイトURL(必須、末尾スラッシュ等まで完全一致)
+- `quota_project` — Google Cloud プロジェクトID(必須)
+- `wp_ssh` — WP-CLI 用 SSH ホスト(任意。`sc-join-titles.sh` を使うなら必要)
+- `wp_path` — リモート上の WordPress インストールパス(任意。`sc-join-titles.sh` で必要)
+- `wp_bin_path` — リモート上の `wp` コマンドが置かれているディレクトリ(任意。リモートPATHに `wp` が無い場合に指定)
 
 ### 環境変数による上書き
 
-- `SC_SITE_URL` — サイトURL(例: `https://welovefactorio.com`)
+- `SC_SITE_URL` — サイトURL
 - `SC_QUOTA_PROJECT` — クォータプロジェクトID
 - `SC_WP_SSH` — WP-CLI 用 SSH ホスト
-- `SC_SITE` — 設定ファイル内のサイトキー(例: `welovefactorio`)
+- `SC_WP_PATH` — リモート WordPress インストールパス
+- `SC_WP_BIN_PATH` — リモート上の `wp` コマンドのディレクトリ
+- `SC_SITE` — 設定ファイル内のサイトキー
 - `GCLOUD_BIN` — gcloud バイナリのパス
 
 ## コマンド

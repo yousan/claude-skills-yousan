@@ -18,6 +18,8 @@ sc_resolve_site() {
   SITE_URL="${SC_SITE_URL:-}"
   QUOTA_PROJECT="${SC_QUOTA_PROJECT:-}"
   WP_SSH="${SC_WP_SSH:-}"
+  WP_PATH="${SC_WP_PATH:-}"
+  WP_BIN_PATH="${SC_WP_BIN_PATH:-}"
 
   if [[ -f "$CONFIG_FILE" ]]; then
     if [[ -z "$site_key" ]]; then
@@ -30,6 +32,8 @@ sc_resolve_site() {
         SITE_URL="${SITE_URL:-$(echo "$cfg" | jq -r '.url // empty')}"
         QUOTA_PROJECT="${QUOTA_PROJECT:-$(echo "$cfg" | jq -r '.quota_project // empty')}"
         WP_SSH="${WP_SSH:-$(echo "$cfg" | jq -r '.wp_ssh // empty')}"
+        WP_PATH="${WP_PATH:-$(echo "$cfg" | jq -r '.wp_path // empty')}"
+        WP_BIN_PATH="${WP_BIN_PATH:-$(echo "$cfg" | jq -r '.wp_bin_path // empty')}"
       fi
     fi
   fi
@@ -47,7 +51,7 @@ sc_resolve_site() {
     return 1
   fi
 
-  export SITE_URL QUOTA_PROJECT WP_SSH
+  export SITE_URL QUOTA_PROJECT WP_SSH WP_PATH WP_BIN_PATH
 }
 
 sc_token() {
