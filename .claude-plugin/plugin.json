@@ -1,7 +1,7 @@
 {
-  "name": "yousan-skills",
+  "name": "search-console",
   "version": "0.1.0",
-  "description": "Claude Code skills by yousan — Search Console analytics and more.",
+  "description": "Claude Code skill for Google Search Console analytics — query traffic, compare periods, join page URLs with WordPress titles.",
   "author": {
     "name": "yousan",
     "url": "https://github.com/yousan"
